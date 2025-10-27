@@ -6,6 +6,7 @@ Extra: Used a dictionary type to save all 50 US states and assigned them their s
 '''
 from tkinter import *
 import tkinter as tk
+from tkinter import ttk
 
 def get_entry_value():
     objects = entry.get()
@@ -79,10 +80,12 @@ options = {
     "Wisconsin",
     "Wyoming",
 }
+options.sort()
     
 
-selected_option = tk.StringVar(root)
-selected_option.set(list(options)[0])
+dropdown = ttk.Combobox(root, values=items, state="readonly")
+dropdown.set("Select an item")  # Set default placeholder
+dropdown.pack(pady=20)
 
 
 option_menu = tk.OptionMenu(root, selected_option, *options)
@@ -100,6 +103,7 @@ entry4.insert(0, "How much do you want to tip? ")
 
 button = tk.Button(root, text="Submit All", command=get_entry_value)
 button.pack(pady=5)
+
 
 
 root.mainloop()
